@@ -1,0 +1,148 @@
+# Makefile for testAVLTreeRotate
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -I../includes
+
+TARGETS = testAVLTreeRotate testDBGetAndClose memTable-pt2 testSSTScan testDBScan testSSTPutAndGet testResetTree testBTreeIntegration testSSTBTree testSSTFileCreationAndSearch testSSTEdgeCases testSSTBufferPool testBufferPoolLargeScan testSSTLargeMetadata testDBGetMethod testDBCompaction testSSTBinarySearch testSSTBufferPoolScan testMergeSSTs testMergeSSTs_units testMergeSSTs_performance 
+
+all: $(TARGETS) run-all
+testSSTScan: testSSTScan.o ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testSSTScan.o ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp ../includes/DB.cpp ../includes/MemTable.cpp
+
+testAVLTreeRotate: testAVLTreeRotate.o ../includes/MemTable.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testAVLTreeRotate.o ../includes/MemTable.cpp
+
+testDBGetAndClose: testDBGetAndClose.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testDBGetAndClose.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testSSTPutAndGet: testSSTPutAndGet.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testSSTPutAndGet.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testDBScan: testDBScan.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testDBScan.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testResetTree: testResetTree.o ../includes/MemTable.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testResetTree.o ../includes/MemTable.cpp
+
+memTable-pt2: memTable-pt2.o ../includes/MemTable.cpp
+	$(CXX) $(CXXFLAGS) -o $@ memTable-pt2.o ../includes/MemTable.cpp
+
+testBTreeIntegration: testBTreeIntegration.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testBTreeIntegration.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testSSTBTree: testSSTBTree.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testSSTBTree.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testSSTFileCreationAndSearch: testSSTFileCreationAndSearch.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testSSTFileCreationAndSearch.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testSSTBufferPool: testSSTBufferPool.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testSSTBufferPool.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testBufferPoolLargeScan: testBufferPoolLargeScan.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testBufferPoolLargeScan.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testSSTEdgeCases: testSSTEdgeCases.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testSSTEdgeCases.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testSSTLargeMetadata: testSSTLargeMetadata.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testSSTLargeMetadata.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+
+
+testDBGetMethod: testDBGetMethod.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testDBGetMethod.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testDBCompaction: testDBCompaction.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testDBCompaction.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testSSTBinarySearch: testSSTBinarySearch.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testSSTBinarySearch.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp 
+
+testSSTBufferPoolScan: testSSTBufferPoolScan.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testSSTBufferPoolScan.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+
+
+testMergeSSTs: testMergeSSTs.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testMergeSSTs.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testMergeSSTs_units: testMergeSSTs_units.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testMergeSSTs_units.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+
+testMergeSSTs_performance: testMergeSSTs_performance.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testMergeSSTs_performance.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+testDBRemove: testDBRemove.o ../includes/MemTable.cpp ../includes/DB.cpp ../includes/SST.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp
+	$(CXX) $(CXXFLAGS) -o $@ testDBRemove.o ../includes/MemTable.cpp ../includes/SST.cpp ../includes/DB.cpp ../includes/pageTable.cpp ../includes/murmurhash.cpp	
+
+run-all: $(TARGETS)
+	@for test in $(TARGETS); do \
+		echo "Running $$test..."; \
+		./$$test || exit 1; \
+	done
+
+run-SST-PG: testSSTPutAndGet
+	./testSSTPutAndGet
+
+
+# Valgrind targets
+# Usage: make valgrind TEST=testDBScan
+# Or use specific valgrind targets: make valgrind-testDBScan
+valgrind: $(TEST)
+	@if [ -z "$(TEST)" ]; then \
+		echo "Usage: make valgrind TEST=<test_name>"; \
+		echo "Available tests: $(TARGETS)"; \
+		exit 1; \
+	fi
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./$(TEST)
+
+# Individual valgrind targets for each test
+valgrind-testAVLTreeRotate: testAVLTreeRotate
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./testAVLTreeRotate
+
+valgrind-testDBGetAndClose: testDBGetAndClose
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./testDBGetAndClose
+
+valgrind-memTable-pt2: memTable-pt2
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./memTable-pt2
+
+valgrind-testSSTScan: testSSTScan
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./testSSTScan
+
+valgrind-testDBScan: testDBScan
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./testDBScan
+
+valgrind-testSSTPutAndGet: testSSTPutAndGet
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./testSSTPutAndGet
+
+valgrind-testResetTree: testResetTree
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./testResetTree
+
+
+
+valgrind-testBTreeIntegration: testBTreeIntegration
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./testBTreeIntegration
+
+valgrind-testSSTLargeMetadata: testSSTLargeMetadata
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./testSSTLargeMetadata
+
+valgrind-testDBGetMethod: testDBGetMethod
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./testDBGetMethod
+
+# Run valgrind on all test files
+valgrind-all: $(TARGETS)
+	@echo "Running Valgrind on all test files..."
+	@for test in $(TARGETS); do \
+		echo ""; \
+		echo "=== Running Valgrind on $$test ==="; \
+		valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./$$test; \
+		echo "=== Completed $$test ==="; \
+	done
+	@echo ""
+	@echo "Valgrind analysis completed for all tests!"
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $<
+
+clean:
+	rm -f $(TARGETS) *.o
+
